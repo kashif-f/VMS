@@ -1,0 +1,134 @@
+
+
+<section class="content-header">
+    <h1>
+      Users Management
+    </h1>
+    <ol class="breadcrumb">
+      <li><a href="#"><i class="fa fa-home"></i></a></li>
+      <li>Management</li>
+      <li class="active">Users</li>
+    </ol>
+  </section>
+  <section class="content container-fluid">
+    <div class="row">
+      <div class="col-md-4">
+        <div class="box box-danger">
+          <div class="box-header">
+            <h1 class="box-title">Add New User</h1>
+          </div>
+          <div class="box-body">
+            <div class="row">
+              <div class="col-md-12">
+                  <div class="form-group has-feedback"
+                  [ngClass]="{'has-error': name.invalid && (name.dirty || name.touched)}">
+                  <label for="name">Name</label>
+                  <input type="text" [(ngModel)]="usersData.name" minlength="3" id="name" name="name"
+                    #name="ngModel" class="form-control" placeholder="name" required>
+                  <span class="help-block" *ngIf="name.dirty && name.errors?.required">Please Enter Name</span>
+                  <span class="help-block" *ngIf="name.dirty && name.invalid">Name must be atleast 3 characters</span>
+                </div>
+                <div class="form-group has-feedback"
+                  [ngClass]="{'has-error': username.invalid && (username.dirty || username.touched)}">
+                  <label for="name">Username</label>
+                  <input type="text" [(ngModel)]="usersData.username" minlength="3" id="username" name="username"
+                    #username="ngModel" class="form-control" placeholder="username" required>
+                  <span class="help-block" *ngIf="username.dirty && username.errors?.required">Please Enter Username</span>
+                  <span class="help-block" *ngIf="username.dirty && username.invalid">Username must be atleast 3 characters</span>
+                </div>
+                <div class="form-group has-feedback"
+                  [ngClass]="{'has-error': password.invalid && (password.dirty || password.touched)}">
+                  <label for="name">Password</label>
+                  <input type="text" [(ngModel)]="usersData.password" minlength="3" id="password" name="password"
+                    #password="ngModel" class="form-control" placeholder="password" required>
+                  <span class="help-block" *ngIf="password.dirty && password.errors?.required">Please Enter Password</span>
+                  <span class="help-block" *ngIf="password.dirty && password.invalid">Password must be atleast 3 characters</span>
+                </div>
+                <div class="form-group">
+                  <label for="designation">Role</label>
+                  <select name="designation" id="designation" class="form-control">
+                    <option value="1">administrator</option>
+                    <option value="1">deo</option>
+                  </select>
+                </div>
+                <div class="row">
+                  <!-- /.col -->
+                  <div class="col-xs-4 pull-right">
+                    <button (click)="addusersClick($event)"
+                      [disabled]="name.errors?.required || name.invalid || password.errors?.required || password.invalid || username.errors?.required || username.invalid"
+                      class="btn btn-primary btn-block btn-flat">Submit</button>
+                  </div>
+                  <!-- /.col -->
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+          <div class="box box-danger">
+            <div class="box-header">
+              <h1 class="box-title">Update User</h1>
+            </div>
+            <div class="box-body">
+              <div class="row">
+                <div class="col-md-12">
+                    <div class="form-group has-feedback"
+                    [ngClass]="{'has-error': updatename.invalid && (updatename.dirty || updatename.touched)}">
+                    <label for="updatename">Name</label>
+                    <input type="text" [(ngModel)]="updateData.name" minlength="3" id="updatename" name="updatename"
+                      #updatename="ngModel" class="form-control" placeholder="name" required>
+                    <span class="help-block" *ngIf="updatename.dirty && updatename.errors?.required">Please Enter Name</span>
+                    <span class="help-block" *ngIf="updatename.dirty && updatename.invalid">Name must be atleast 3 characters</span>
+                  </div>
+                  <div class="form-group has-feedback"
+                    [ngClass]="{'has-error': updateusername.invalid && (updateusername.dirty || updateusername.touched)}">
+                    <label for="updateusername">Username</label>
+                    <input type="text" [(ngModel)]="updateData.username" minlength="3" id="updateusername" name="updateusername"
+                      #updateusername="ngModel" class="form-control" placeholder="username" required>
+                    <span class="help-block" *ngIf="updateusername.dirty && updateusername.errors?.required">Please Enter Username</span>
+                    <span class="help-block" *ngIf="updateusername.dirty && updateusername.invalid">Username must be atleast 3 characters</span>
+                  </div>
+                  <div class="form-group has-feedback"
+                    [ngClass]="{'has-error': updatepassword.invalid && (updatepassword.dirty || updatepassword.touched)}">
+                    <label for="name">Password</label>
+                    <input type="text" [(ngModel)]="updateData.password" minlength="3" id="updatepassword" name="updatepassword"
+                      #updatepassword="ngModel" class="form-control" placeholder="password" required>
+                    <span class="help-block" *ngIf="updatepassword.dirty && updatepassword.errors?.required">Please Enter Password</span>
+                    <span class="help-block" *ngIf="updatepassword.dirty && updatepassword.invalid">Password must be atleast 3 characters</span>
+                  </div>
+                  <div class="form-group">
+                    <label for="designation">Role</label>
+                    <select name="designation" id="designation" class="form-control">
+                      <option value="1">administrator</option>
+                      <option value="1">deo</option>
+                    </select>
+                  </div>
+                  <div class="row">
+                    <!-- /.col -->
+                    <div class="col-xs-4 pull-right">
+                      <button (click)="updateusersClick($event)"
+                        [disabled]="updatename.errors?.required || updatename.invalid || updatepassword.errors?.required || updatepassword.invalid || updateusername.errors?.required || updateusername.invalid"
+                        class="btn btn-primary btn-block btn-flat">Submit</button>
+                    </div>
+                    <!-- /.col -->
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+    </div>
+    <div class="row">
+      <div class="col-md-12">
+        <div class="box box-danger">
+          <div class="box-header">
+            <div class="box-title">Users List</div>
+          </div>
+          <div class="box-body">
+              <ng2-smart-table [settings]="settings" [source]="usersList" (deleteConfirm)='deleteusersClick($event)' (userRowSelect)='recordSelectedClick($event)'></ng2-smart-table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>

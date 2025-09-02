@@ -1,0 +1,50 @@
+
+<a [routerLink]="['/admin/dashboard']" class="logo">
+  <!-- mini logo for sidebar mini 50x50 pixels -->
+  <span class="logo-mini"><b>LMS</b></span>
+  <!-- logo for regular state and mobile devices -->
+  <span class="logo-lg"><b>LMS</b></span>
+</a>
+
+<!-- Header Navbar -->
+<nav class="navbar navbar-static-top" role="navigation">
+  <!-- Sidebar toggle button-->
+  <a class="sidebar-toggle" data-toggle="push-menu" role="button">
+      <span class="sr-only">Toggle navigation</span>
+  </a>
+  <!-- Navbar Right Menu -->
+  <div class="navbar-custom-menu">
+      <ul class="nav navbar-nav">
+
+          <!-- User Account Menu -->
+          <li class="dropdown user user-menu">
+              <!-- Menu Toggle Button -->
+              <a href="#" class="dropdown-toggle" data-toggle="dropdown">
+                  <!-- The user image in the navbar-->
+                  <img src="assets/dist/img/user.png" class="user-image" alt="User Image" />
+                  <!-- hidden-xs hides the username on small devices so only the image appears. -->
+                  <span class="hidden-xs" id="user_name" runat="server">{{userData.username}}</span>
+              </a>
+              <ul class="dropdown-menu">
+                  <!-- The user image in the menu -->
+                  <li class="user-header">
+                      <img src="assets/dist/img/user.png" class="img-circle" alt="User Image" />
+                      <p>
+                          <span>{{userData.designation}}</span>
+                      </p>
+                  </li>
+                  <!-- Menu Footer-->
+                  <li class="user-footer">
+                    <div class="pull-left">
+                      <a href="#" class="btn btn-default btn-flat">Update Password</a>
+                  </div>
+                    <div class="pull-right">
+                          <button (click)="logout()" class="btn btn-default btn-flat">Sign out</button>
+                      </div>
+                  </li>
+              </ul>
+          </li>
+      </ul>
+  </div>
+</nav>
+<!-- Left side column. contains the logo and sidebar -->

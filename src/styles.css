@@ -1,1 +1,129 @@
-/* You can add global styles to this file, and also import other style files */
+/*Pagination*/
+.dataTables_paginate {
+  display: inline-block;
+  padding-left: 0;
+  margin: 20px 0;
+}
+.dataTables_wrapper .dataTables_paginate .paginate_button {
+  position: relative;
+  float: left;
+  padding: 6px 12px;
+  margin-left: -1px;
+  line-height: 1.42857143;
+  color: #337ab7;
+  text-decoration: none;
+  background-color: #fff;
+  border: 1px solid #ddd;
+  font-size: 12px;
+}
+.dataTables_wrapper .dataTables_paginate .paginate_button:hover,
+.dataTables_wrapper .dataTables_paginate .paginate_button:focus {
+  z-index: 2;
+  color: #23527c;
+  background-color: #eeeeee;
+  border-color: #ddd;
+}
+.dataTables_wrapper .dataTables_paginate .paginate_button.previous{
+  margin-left: 0;
+  border-top-left-radius: 4px;
+  border-bottom-left-radius: 4px;
+}
+.dataTables_wrapper .dataTables_paginate .paginate_button.next {
+  border-top-right-radius: 4px;
+  border-bottom-right-radius: 4px;
+}
+.dataTables_wrapper .dataTables_paginate .paginate_button.current, .dataTables_wrapper .dataTables_paginate .paginate_button.current:hover,.dataTables_wrapper .dataTables_paginate .paginate_button:hover {
+  z-index: 3;
+  color: #fff !important;
+  cursor: default;
+  background: #337ab7;
+  border-color: #337ab7;
+}
+.dataTables_wrapper .dataTables_paginate .paginate_button.disabled, .dataTables_wrapper .dataTables_paginate .paginate_button.disabled:hover, .dataTables_wrapper .dataTables_paginate .paginate_button.disabled:active{
+  color: #777777;
+  cursor: not-allowed;
+  background-color: #fff;
+  border-color: #ddd;
+}
+/*filters*/
+.dataTables_filter>label
+{
+  display: inline-block;
+  max-width: 100%;
+  margin-bottom: 5px;
+  font-weight: normal;
+}
+.dataTables_filter input
+{
+  border-radius: 0px !important;
+    box-shadow: none;
+    border-color: #d2d6de;
+    height: 30px;
+    padding: 5px 10px;
+    font-size: 12px;
+    line-height: 1.5;
+    border-width: 1px;
+    border-style: solid;
+}
+.dataTables_length label
+{
+  display: inline-block;
+  max-width: 100%;
+  margin-bottom: 5px;
+  font-weight: normal;
+}
+
+.dataTables_length select
+{
+  border-radius: 0px !important;
+    box-shadow: none;
+    border-color: #d2d6de;
+    height: 30px;
+    padding: 5px 10px;
+    font-size: 12px;
+    line-height: 1.5;
+    border-width: 1px;
+    border-style: solid;
+}
+/*Buttons*/
+.dt-buttons
+{
+  float:right;
+  margin:0px 2px;
+}
+.dt-button
+{
+  color: #fff;
+  background-color: #367fa9;
+  padding: 5px 10px;
+  font-size: 12px;
+  line-height: 1.5;
+  border: 1px solid transparent;
+}
+.dt-button:hover
+{
+  background-color: #204d74;
+  border-color: #122b40;
+}
+/*Divs*/
+.dtlength
+{
+  background-color: red;
+  width: 100%;
+display: block;
+height: 30px;
+
+}
+.dtbuttons
+{
+width: 100%;
+display: block;
+height: 30px;
+margin:2px 0px;
+}
+.bg-img
+{
+    background-image: url('/assets/dist/img/bg-login.jpg');
+    background-position: center;
+    background-repeat: no-repeat;
+}

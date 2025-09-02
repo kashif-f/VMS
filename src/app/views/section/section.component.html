@@ -1,0 +1,67 @@
+
+
+<section class="content-header">
+  <h1>
+    Section Management
+  </h1>
+  <ol class="breadcrumb">
+    <li><a href="#"><i class="fa fa-home"></i></a></li>
+    <li>Management</li>
+    <li class="active">Sections</li>
+  </ol>
+</section>
+<section class="content container-fluid">
+  <div class="row">
+    <div class="col-md-6">
+      <div class="box box-danger">
+        <div class="box-header">
+          <h1 class="box-title">Add New Section</h1>
+        </div>
+        <div class="box-body">
+          <div class="row">
+            <div class="col-md-12">
+                <div class="form-group has-feedback"
+                [ngClass]="{'has-error': DifficultyName.invalid && (DifficultyName.dirty || DifficultyName.touched)}">
+                <label for="DifficultyName">Section Name</label>
+                <input type="text" [(ngModel)]="DifficultyData.difficultyName" minlength="3" id="DifficultyName" name="DifficultyName"
+                  #DifficultyName="ngModel" class="form-control" placeholder="Difficulty Name" required>
+                <span class="help-block" *ngIf="DifficultyName.dirty && DifficultyName.errors?.required">Please Enter Section Name</span>
+                <span class="help-block" *ngIf="DifficultyName.dirty && DifficultyName.invalid">Section Name must be atleast 3 characters</span>
+              </div>
+
+              <div class="form-group">
+                <div class="form-group">
+                  <label for="courseList">Select Course</label>
+                  <select2 [data]="courseList | async" [value]="courseSelected"
+                    [cssImport]=true id="courseList" name="courseList" [options]="select2Options"></select2>
+                </div>
+              </div>
+              <div class="row">
+                <!-- /.col -->
+                <div class="col-xs-4 pull-right">
+                  <button (click)="addDifficultyClick($event)"
+                    [disabled]="DifficultyName.errors?.required || DifficultyName.invalid"
+                    class="btn btn-primary btn-block btn-flat">Submit</button>
+                </div>
+                <!-- /.col -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+  <div class="row">
+    <div class="col-md-12">
+      <div class="box box-danger">
+        <div class="box-header">
+          <div class="box-title">Sections List</div>
+        </div>
+        <div class="box-body">
+            <ng2-smart-table [settings]="settings" [source]="SectionList" (deleteConfirm)='deleteDifficultyClick($event)' (userRowSelect)='recordSelectedClick($event)'></ng2-smart-table>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

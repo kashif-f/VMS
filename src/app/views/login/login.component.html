@@ -1,0 +1,46 @@
+<div class="login-box">
+  <div class="login-logo">
+    <img src="../../../assets/dist/img/logo.png" height="80px" alt="">
+  </div>
+  <!-- /.login-logo -->
+  <div class="login-box-body">
+    <p class="login-box-msg">Learning Management System</p>
+    <!--  -->
+      <div class="form-group has-feedback"
+        [ngClass]="{'has-error': username.invalid && (username.dirty || username.touched)}">
+        <input type="text" [(ngModel)]="userData.username" minlength="4" id="username" name="username" required
+          #username="ngModel" class="form-control" placeholder="Username">
+        <span class="fa fa-envelope form-control-feedback"></span>
+        <span class="help-block" *ngIf="username.dirty && username.errors?.required">Please Enter Username</span>
+        <span class="help-block" *ngIf="username.dirty && username.invalid">Username must be atleast 4 characters</span>
+      </div>
+      <div class="form-group has-feedback"
+        [ngClass]="{'has-error': password.invalid && (password.dirty || password.touched)}">
+        <input type="password" [(ngModel)]="userData.password" id="password" name="password" minlength="3" required
+          #password="ngModel" class="form-control" placeholder="Password">
+        <span class="fa fa-lock form-control-feedback"></span>
+        <span class="help-block" *ngIf="username.dirty && password.errors?.required">Please Enter Password</span>
+        <span class="help-block" *ngIf="username.dirty && password.invalid">Username must be atleast 3 Password</span>
+      </div>
+      <div class="row">
+        <!-- /.col -->
+        <div class="col-xs-4 pull-right">
+          <button (click)="loginClick()"
+            [disabled]="username.errors?.required || username.invalid || password.errors?.required || password.invalid"
+            class="btn btn-primary btn-block btn-flat">Sign In</button>
+        </div>
+        <!-- /.col -->
+      </div>
+      <a href="#">Forgot Passowrd?</a><br>
+  </div>
+  <div class="login-box-footer">
+    <div class="row">
+      <div class="col-md-12">
+        <p class="text-center"><strong class="text-center"><strong>Copyright &copy; 2016-2019 <a href="http://www.techdzyn.com">TechDzyn Solutions</a></strong></strong></p>
+      </div>
+    </div>
+
+  </div>
+  <!-- /.login-box-body -->
+</div>
+<!-- /.login-box -->

@@ -1,0 +1,308 @@
+<section class="content-header">
+  <h1>
+    History Reports
+    <small>Entry Management System</small>
+  </h1>
+  <ol class="breadcrumb">
+    <li><a href="#"><i class="fa fa-home"></i></a></li>
+    <li class="active">History</li>
+  </ol>
+</section>
+<section class="content container-fluid">
+  <div class="row">
+    <div class="col-sm-12">
+      <div class="box box-danger">
+        <div class="box-header">
+          <h1 class="box-title">Search History</h1>
+        </div>
+        <div class="box-body">
+          <div class="col-md-4">
+            <div class="from-group">
+              <label>Date From</label>
+            </div>
+            <div class="form-group">
+              <div class="col-sm-8 col-xs-7">
+                <input class="form-control" style="margin-top:23px;" bsDatepicker [(ngModel)]="searchDateFrom"
+                  [bsConfig]="{ dateInputFormat: 'YYYY/MM/D',containerClass:'theme-red' }" placeholder="YYYY/MM/DD">
+              </div>
+              <div class="col-sm-4 col-xs-5">
+                <timepicker [(ngModel)]="searchTimeFrom" [showMeridian]="false"></timepicker>
+              </div>
+
+            </div>
+            <div class="from-group">
+              <label>Date To</label>
+            </div>
+            <div class="form-group">
+              <div class="col-sm-8 col-xs-7">
+                <input class="form-control" style="margin-top:23px;" bsDatepicker [(ngModel)]="searchDateTo"
+                  [bsConfig]="{ dateInputFormat: 'YYYY/MM/D',containerClass:'theme-red' }" placeholder="YYYY/MM/DD">
+              </div>
+              <div class="col-sm-4 col-xs-5">
+                <timepicker [(ngModel)]="searchTimeTo" [showMeridian]="false"></timepicker>
+              </div>
+
+            </div>
+            <div class="form-group">
+              <button class="btn btn-success pull-right" (click)="searchByDateRange($event)">Search</button>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="row">
+              <div class="col-xs-12">
+                <div class="form-group">
+                  <label for="searchCnic">CNIC</label>
+                  <input type="text" class="form-control" [(ngModel)]="searchCnic" placeholder="37405-2243461-9"
+                    [textMask]="{mask:cnicMask}">
+                </div>
+                <div class="form-group">
+                  <button class="btn btn-success pull-right" (click)="searchByCNIC($event)">Search</button>
+                </div>
+              </div>
+            </div>
+            <div class="row">
+              <div class="col-md-12">
+                <div class="form-group">
+                  <label for="searchCnic">Name</label>
+                  <input type="text" class="form-control" [(ngModel)]="searchName" placeholder="Jhon Doe">
+                </div>
+                <div class="form-group">
+                  <button class="btn btn-success pull-right" (click)="searchByCNIC($event)">Search</button>
+                </div>
+              </div>
+            </div>
+            <div class="row">
+              <div class="col-md-12">
+                <div class="form-group">
+                  <label for="searchCnic">Contact</label>
+                  <input type="text" class="form-control" [(ngModel)]="searchContact" placeholder="+(92)333-4502551"
+                    [textMask]="{mask:contactMask}">
+                </div>
+                <div class="form-group">
+                  <button class="btn btn-success pull-right" (click)="searchByCNIC($event)">Search</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="form-group">
+              <label for="visitorTypeList">Visitor Type</label>
+              <select2 [data]="exampleData" [cssImport]=true id="visitorTypeList" [options]="select2Options"></select2>
+            </div>
+            <div class="form-group">
+              <label for="visitorTypeList">Department To Visit</label>
+              <select2 [data]="exampleData" [cssImport]=true id="visitorTypeList" [options]="select2Options"></select2>
+            </div>
+            <div class="form-group">
+              <button class="btn btn-success pull-right" (click)="searchByCNIC($event)">Search</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="row">
+    <div class="col-lg-12 col-xs-12">
+      <div class="box box-danger">
+        <div class="box-header">
+          <h1 class="box-title">Daily Repeat Visitors</h1>
+        </div>
+        <div class="box-body">
+          <table datatable [dtOptions]="dtOptions" class="row-border hover nowrap">
+            <thead>
+              <tr>
+                <th>SR</th>
+                <th>DateTime</th>
+                <th>Cnic</th>
+                <th>Name</th>
+                <th>Father Name</th>
+                <th>Visit Type</th>
+                <th>Department</th>
+                <th>Address</th>
+                <th>Picture</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>1</td>
+                <td>2016-04-24 18:20:23</td>
+                <td>3110183476259</td>
+                <td>بدر حسین</td>
+                <td>سید اختر عباس ہاشمی</td>
+                <td>Guest</td>
+                <td>IT Department</td>
+                <td>گرین سٹریٹ نمبر 3 1,تہ روڈ ‌محلہ صابری چوک ‌گوجرانوالہ ‌</td>
+                <td><button class="btn btn-sm btn-info">View</button></td>
+              </tr>
+              <tr>
+                <td>1</td>
+                <td>2016-04-24 18:20:23</td>
+                <td>3110183476259</td>
+                <td>بدر حسین</td>
+                <td>سید اختر عباس ہاشمی</td>
+                <td>Guest</td>
+                <td>IT Department</td>
+                <td>گرین سٹریٹ نمبر 3 1,تہ روڈ ‌محلہ صابری چوک ‌گوجرانوالہ ‌</td>
+                <td><button class="btn btn-sm btn-info">View</button></td>
+              </tr>
+              <tr>
+                <td>1</td>
+                <td>2016-04-24 18:20:23</td>
+                <td>3110183476259</td>
+                <td>بدر حسین</td>
+                <td>سید اختر عباس ہاشمی</td>
+                <td>Guest</td>
+                <td>IT Department</td>
+                <td>گرین سٹریٹ نمبر 3 1,تہ روڈ ‌محلہ صابری چوک ‌گوجرانوالہ ‌</td>
+                <td><button class="btn btn-sm btn-info">View</button></td>
+              </tr>
+              <tr>
+                <td>1</td>
+                <td>2016-04-24 18:20:23</td>
+                <td>3110183476259</td>
+                <td>بدر حسین</td>
+                <td>سید اختر عباس ہاشمی</td>
+                <td>Guest</td>
+                <td>IT Department</td>
+                <td>گرین سٹریٹ نمبر 3 1,تہ روڈ ‌محلہ صابری چوک ‌گوجرانوالہ ‌</td>
+                <td><button class="btn btn-sm btn-info">View</button></td>
+              </tr>
+              <tr>
+                <td>1</td>
+                <td>2016-04-24 18:20:23</td>
+                <td>3110183476259</td>
+                <td>بدر حسین</td>
+                <td>سید اختر عباس ہاشمی</td>
+                <td>Guest</td>
+                <td>IT Department</td>
+                <td>گرین سٹریٹ نمبر 3 1,تہ روڈ ‌محلہ صابری چوک ‌گوجرانوالہ ‌</td>
+                <td><button class="btn btn-sm btn-info">View</button></td>
+              </tr>
+              <tr>
+                <td>1</td>
+                <td>2016-04-24 18:20:23</td>
+                <td>3110183476259</td>
+                <td>بدر حسین</td>
+                <td>سید اختر عباس ہاشمی</td>
+                <td>Guest</td>
+                <td>IT Department</td>
+                <td>گرین سٹریٹ نمبر 3 1,تہ روڈ ‌محلہ صابری چوک ‌گوجرانوالہ ‌</td>
+                <td><button class="btn btn-sm btn-info">View</button></td>
+              </tr>
+              <tr>
+                <td>1</td>
+                <td>2016-04-24 18:20:23</td>
+                <td>3110183476259</td>
+                <td>بدر حسین</td>
+                <td>سید اختر عباس ہاشمی</td>
+                <td>Guest</td>
+                <td>IT Department</td>
+                <td>گرین سٹریٹ نمبر 3 1,تہ روڈ ‌محلہ صابری چوک ‌گوجرانوالہ ‌</td>
+                <td><button class="btn btn-sm btn-info">View</button></td>
+              </tr>
+              <tr>
+                <td>1</td>
+                <td>2016-04-24 18:20:23</td>
+                <td>3110183476259</td>
+                <td>بدر حسین</td>
+                <td>سید اختر عباس ہاشمی</td>
+                <td>Guest</td>
+                <td>IT Department</td>
+                <td>گرین سٹریٹ نمبر 3 1,تہ روڈ ‌محلہ صابری چوک ‌گوجرانوالہ ‌</td>
+                <td><button class="btn btn-sm btn-info">View</button></td>
+              </tr>
+              <tr>
+                <td>1</td>
+                <td>2016-04-24 18:20:23</td>
+                <td>3110183476259</td>
+                <td>بدر حسین</td>
+                <td>سید اختر عباس ہاشمی</td>
+                <td>Guest</td>
+                <td>IT Department</td>
+                <td>گرین سٹریٹ نمبر 3 1,تہ روڈ ‌محلہ صابری چوک ‌گوجرانوالہ ‌</td>
+                <td><button class="btn btn-sm btn-info">View</button></td>
+              </tr>
+              <tr>
+                <td>1</td>
+                <td>2016-04-24 18:20:23</td>
+                <td>3110183476259</td>
+                <td>بدر حسین</td>
+                <td>سید اختر عباس ہاشمی</td>
+                <td>Guest</td>
+                <td>IT Department</td>
+                <td>گرین سٹریٹ نمبر 3 1,تہ روڈ ‌محلہ صابری چوک ‌گوجرانوالہ ‌</td>
+                <td><button class="btn btn-sm btn-info">View</button></td>
+              </tr>
+              <tr>
+                <td>1</td>
+                <td>2016-04-24 18:20:23</td>
+                <td>3110183476259</td>
+                <td>بدر حسین</td>
+                <td>سید اختر عباس ہاشمی</td>
+                <td>Guest</td>
+                <td>IT Department</td>
+                <td>گرین سٹریٹ نمبر 3 1,تہ روڈ ‌محلہ صابری چوک ‌گوجرانوالہ ‌</td>
+                <td><button class="btn btn-sm btn-info">View</button></td>
+              </tr>
+              <tr>
+                <td>1</td>
+                <td>2016-04-24 18:20:23</td>
+                <td>3110183476259</td>
+                <td>بدر حسین</td>
+                <td>سید اختر عباس ہاشمی</td>
+                <td>Guest</td>
+                <td>IT Department</td>
+                <td>گرین سٹریٹ نمبر 3 1,تہ روڈ ‌محلہ صابری چوک ‌گوجرانوالہ ‌</td>
+                <td><button class="btn btn-sm btn-info">View</button></td>
+              </tr>
+              <tr>
+                <td>1</td>
+                <td>2016-04-24 18:20:23</td>
+                <td>3110183476259</td>
+                <td>بدر حسین</td>
+                <td>سید اختر عباس ہاشمی</td>
+                <td>Guest</td>
+                <td>IT Department</td>
+                <td>گرین سٹریٹ نمبر 3 1,تہ روڈ ‌محلہ صابری چوک ‌گوجرانوالہ ‌</td>
+                <td><button class="btn btn-sm btn-info">View</button></td>
+              </tr>
+              <tr>
+                <td>1</td>
+                <td>2016-04-24 18:20:23</td>
+                <td>3110183476259</td>
+                <td>بدر حسین</td>
+                <td>سید اختر عباس ہاشمی</td>
+                <td>Guest</td>
+                <td>IT Department</td>
+                <td>گرین سٹریٹ نمبر 3 1,تہ روڈ ‌محلہ صابری چوک ‌گوجرانوالہ ‌</td>
+                <td><button class="btn btn-sm btn-info">View</button></td>
+              </tr>
+              <tr>
+                <td>1</td>
+                <td>2016-04-24 18:20:23</td>
+                <td>3110183476259</td>
+                <td>بدر حسین</td>
+                <td>سید اختر عباس ہاشمی</td>
+                <td>Guest</td>
+                <td>IT Department</td>
+                <td>گرین سٹریٹ نمبر 3 1,تہ روڈ ‌محلہ صابری چوک ‌گوجرانوالہ ‌</td>
+                <td><button class="btn btn-sm btn-info">View</button></td>
+              </tr>
+              <tr>
+                <td>1</td>
+                <td>2016-04-24 18:20:23</td>
+                <td>3110183476259</td>
+                <td>بدر حسین</td>
+                <td>سید اختر عباس ہاشمی</td>
+                <td>Guest</td>
+                <td>IT Department</td>
+                <td>گرین سٹریٹ نمبر 3 1,تہ روڈ ‌محلہ صابری چوک ‌گوجرانوالہ ‌</td>
+                <td><button class="btn btn-sm btn-info">View</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

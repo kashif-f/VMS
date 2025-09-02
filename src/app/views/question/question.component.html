@@ -1,0 +1,142 @@
+<section class="content-header">
+  <h1>
+    MCQs Management
+  </h1>
+  <ol class="breadcrumb">
+    <li><a href="#"><i class="fa fa-home"></i></a></li>
+    <li>Management</li>
+    <li class="active">Questions</li>
+  </ol>
+</section>
+<section class="content container-fluid">
+  <div class="row">
+    <div class="col-md-12">
+      <div class="box box-danger">
+        <div class="box-header">
+          <h1 class="box-title">Create/Update New MCQ</h1>
+          <div class="box-tools pull-right">
+              <button type="button" class="btn btn-box-tool" (click)="clearAll()"><i class="fa fa-refresh"></i>
+              </button>
+            </div>
+        </div>
+        <div class="box-body">
+          <div class="row">
+            <div class="col-md-4">
+              <div class="form-group has-feedback"
+                [ngClass]="{'has-error': questionText.invalid && (questionText.dirty || questionText.touched)}">
+                <label for="questionText">Question Text</label>
+                <textarea [(ngModel)]="questionData.questionText" minlength="3" id="questionText" name="questionText"
+                  #questionText="ngModel" class="form-control" placeholder="Enter Question" rows="8" cols="1"
+                  required></textarea>
+                <span class="help-block" *ngIf="questionText.dirty && questionText.errors?.required">Please Enter
+                  Question</span>
+              </div>
+              <div class="form-group">
+                <div class="form-group">
+                  <label for="courseList">Select Course</label>
+                  <select2 [data]="courseList | async" [value]="courseSelected" (valueChanged)="courseChanged($event)"
+                    [cssImport]=true id="courseList" name="courseList" [options]="select2Options"></select2>
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="difficultyList">Select Difficulty</label>
+                <select2 [data]="difficultyList | async" [value]="difficultySelected" [cssImport]=true
+                  id="difficultyList" (valueChanged)="difficultyChanged($event)" name="difficultyList"
+                  [options]="select2Options"></select2>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="form-group has-feedback"
+                [ngClass]="{'has-error': answerText.invalid && (answerText.dirty || answerText.touched)}">
+                <label for="answerText">Question Answer</label>
+                <textarea [(ngModel)]="answerData.answerText" minlength="3" id="answerText" name="answerText"
+                  #answerText="ngModel" class="form-control" placeholder="Enter Answer" rows="15" cols="1"></textarea>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="form-group has-feedback"
+                [ngClass]="{'has-error': optionText.invalid && (optionText.dirty || optionText.touched)}">
+                <label for="optionText">Add Options</label>
+                <div class="input-group">
+                  <input type="text" [(ngModel)]="OptionData.optionText" minlength="3" id="optionText" name="optionText"
+                    #optionText="ngModel" class="form-control" placeholder="Enter Option" required />
+                  <div class="input-group-btn">
+                    <button class="btn btn-info" (click)="addOptionNew()">Add</button>
+                  </div>
+                </div>
+                <span class="help-block"
+                  *ngIf="(optionText.dirty || optionText.touched) && optionText.errors?.required">Please Enter Option
+                  Text</span>
+              </div>
+              <div class="form-group">
+                <dl class="dl-horizontal" *ngFor="let option of optionsList">
+                  <dt>
+                    <div class="btn-group">
+                      <i class="fa fa-trash btn btn-sm btn-danger" (click)="removeOptionAdd(option)"></i>
+                      <i [ngClass]=" (option.optionVisible==1)?'fa-eye':'fa-eye-slash'"
+                      class="fa btn btn-sm btn-default" (click)="toggleVisible(option)"></i>
+                      <i [ngClass]=" (option.optionCorrect==1)?'fa-check-circle':'fa-times-circle'"
+                        class="fa btn btn-sm btn-default" (click)="toggleCorrect(option)"></i>
+                    </div>
+                  </dt>
+                  <dd><span class="">{{option.optionText}}</span></dd>
+                </dl>
+              </div>
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-md-12">
+              <div class="form-group">
+                <button class="pull-right btn btn-primary" (click)="addquestionClick($event)">Save</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="row">
+    <div class="col-md-12">
+      <div class="box box-danger">
+        <div class="box-header">
+          <div class="box-title">Questions List</div>
+          <div class="box-tools pull-right">
+            <button type="button" class="btn btn-box-tool" (click)="openModal(template)"><i class="fa fa-upload"></i>Upload Excel
+            </button>
+          </div>
+        </div>
+        <div class="box-body">
+          <ng2-smart-table [settings]="settings" [source]="questionList" (deleteConfirm)='deletequestionClick($event)'
+            (userRowSelect)='recordSelectedClick($event)'></ng2-smart-table>
+        </div>
+      </div>
+    </div>
+  </div>
+  <ng-template #template>
+    <div class="modal-header">
+      <h4 class="modal-title pull-left">Upload Bulk Data</h4>
+      <button type="button" class="close pull-right" aria-label="Close" (click)="modalRef.hide()">
+        <span aria-hidden="true">&times;</span>
+      </button>
+    </div>
+    <div class="modal-body">
+      <div class="row">
+        <div class="col-md-12">
+          <div class="form-group">
+            <input type="file" name="excelFile" id="excelFile" (change)="fileUpload($event)">
+          </div>
+          <div class="form-group">
+            <p>{{this.fileName}}</p>
+            <p>{{this.fileSize}}</p>
+            <p>{{this.fileType}}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button type="button" class="btn btn-info btn-flat pull-right" aria-label="Close" (click)="uploadBulk($event)">
+        Upload
+      </button>
+    </div>
+  </ng-template>
+</section>

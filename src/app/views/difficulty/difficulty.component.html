@@ -1,0 +1,89 @@
+
+
+<section class="content-header">
+    <h1>
+      Difficultys Management
+    </h1>
+    <ol class="breadcrumb">
+      <li><a href="#"><i class="fa fa-home"></i></a></li>
+      <li>Management</li>
+      <li class="active">Difficultys</li>
+    </ol>
+  </section>
+  <section class="content container-fluid">
+    <div class="row">
+      <div class="col-md-4">
+        <div class="box box-danger">
+          <div class="box-header">
+            <h1 class="box-title">Add New Difficulty</h1>
+          </div>
+          <div class="box-body">
+            <div class="row">
+              <div class="col-md-12">
+                  <div class="form-group has-feedback"
+                  [ngClass]="{'has-error': DifficultyName.invalid && (DifficultyName.dirty || DifficultyName.touched)}">
+                  <label for="DifficultyName">Difficulty Name</label>
+                  <input type="text" [(ngModel)]="DifficultyData.difficultyName" minlength="3" id="DifficultyName" name="DifficultyName"
+                    #DifficultyName="ngModel" class="form-control" placeholder="Difficulty Name" required>
+                  <span class="help-block" *ngIf="DifficultyName.dirty && DifficultyName.errors?.required">Please Enter Difficulty Name</span>
+                  <span class="help-block" *ngIf="DifficultyName.dirty && DifficultyName.invalid">Difficulty Name must be atleast 3 characters</span>
+                </div>
+                <div class="row">
+                  <!-- /.col -->
+                  <div class="col-xs-4 pull-right">
+                    <button (click)="addDifficultyClick($event)"
+                      [disabled]="DifficultyName.errors?.required || DifficultyName.invalid"
+                      class="btn btn-primary btn-block btn-flat">Submit</button>
+                  </div>
+                  <!-- /.col -->
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+          <div class="box box-danger">
+            <div class="box-header">
+              <h1 class="box-title">Update Difficulty</h1>
+            </div>
+            <div class="box-body">
+              <div class="row">
+                <div class="col-md-12">
+                    <div class="form-group has-feedback"
+                    [ngClass]="{'has-error': updateName.invalid && (updateName.dirty || updateName.touched)}">
+                    <label for="updateName">Difficulty Name</label>
+                    <input type="text" [(ngModel)]="updateData.difficultyName" minlength="3" id="updateName" name="updateName"
+                      #updateName="ngModel" class="form-control" placeholder="Difficulty Name" required>
+                      <input type="hidden" [(ngModel)]="updateData.difficultyId">
+                    <span class="help-block" *ngIf="updateName.dirty && updateName.errors?.required">Please Enter Difficulty Name</span>
+                    <span class="help-block" *ngIf="updateName.dirty && updateName.invalid">Difficulty Name must be atleast 3 characters</span>
+                  </div>
+                  <div class="row">
+                    <!-- /.col -->
+                    <div class="col-xs-4 pull-right">
+                      <button (click)="updateDifficultyClick($event)"
+                        [disabled]="updateName.errors?.required || updateName.invalid"
+                        class="btn btn-primary btn-block btn-flat">Update</button>
+                    </div>
+                    <!-- /.col -->
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+    </div>
+    <div class="row">
+      <div class="col-md-12">
+        <div class="box box-danger">
+          <div class="box-header">
+            <div class="box-title">Difficulty List</div>
+          </div>
+          <div class="box-body">
+              <ng2-smart-table [settings]="settings" [source]="DifficultyList" (deleteConfirm)='deleteDifficultyClick($event)' (userRowSelect)='recordSelectedClick($event)'></ng2-smart-table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>

@@ -1,0 +1,28 @@
+:host /deep/ ng2-smart-table table{
+  border-style: inset;
+  border-color: initial;
+  border-image: initial;
+  display: table;
+  border-spacing: 2px;
+}
+/* grid lines */
+:host /deep/ ng2-smart-table table > tbody > tr > td {
+  box-sizing: border-box;
+}
+/*font size*/
+:host /deep/ ng2-smart-table {
+  font-size:16px;
+}
+:host /deep/ a.ng2-smart-page-link.page-link.page-link-next
+{
+  font-size:14px;
+}
+:host /deep/ a.ng2-smart-page-link.page-link.page-link-prev
+{
+  font-size:14px;
+}
+:host /deep/ ng2-smart-table-pager
+{
+  float:right;
+  margin-top:-30px;
+}

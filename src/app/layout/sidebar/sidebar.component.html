@@ -1,0 +1,24 @@
+ <!-- sidebar: style can be found in sidebar.less -->
+ <section class="sidebar">
+  <!-- Sidebar Menu -->
+  <ul class="sidebar-menu" data-widget="tree">
+    <li class="header">Management Dashboard</li>
+    <!-- Optionally, you can add icons to the links -->
+    <li [routerLinkActive]="['active']"><a [routerLink]="['/admin/dashboard']"><i class="fa fa-home"></i> <span>Dashboard</span></a></li>
+    <li class="treeview" [routerLinkActive]="['active']">
+      <a [routerLink]="['/admin/users']"><i class="fa fa-gears"></i> <span>Management</span>
+        <span class="pull-right-container">
+            <i class="fa fa-angle-left pull-right"></i>
+          </span>
+      </a>
+      <ul class="treeview-menu">
+        <li [routerLinkActive]="['active']"><a [routerLink]="['/admin/course']">Courses</a></li>
+        <li [routerLinkActive]="['active']"><a [routerLink]="['/admin/difficulty']">Difficulty</a></li>
+        <li [routerLinkActive]="['active']"><a [routerLink]="['/admin/question']">Questions</a></li>
+        <li [routerLinkActive]="['active']"><a [routerLink]="['/admin/users']">Users</a></li>
+      </ul>
+    </li>
+  </ul>
+  <!-- /.sidebar-menu -->
+</section>
+<!-- /.sidebar -->
